@@ -10,7 +10,31 @@
     <!-- 첫 화면: 흰 배경 풀스크린 + 제목 + 가로 3버튼 -->
     <section id="title-screen" class="title-screen">
         <div class="title-box">
-            <h1 class="main-title">BEAT TRAP</h1>
+            <div class="title-logo-wrap">
+                <svg class="cute-skull-badge" viewBox="0 0 64 64" width="46" height="46" aria-hidden="true">
+                    <!-- 헤드폰 아치 -->
+                    <path d="M10 32 C10 15, 54 15, 54 32" fill="none" stroke="#111111" stroke-width="4.5" stroke-linecap="round"/>
+                    <rect x="5" y="26" width="8" height="15" rx="4" fill="#ef4444" stroke="#111111" stroke-width="3"/>
+                    <rect x="51" y="26" width="8" height="15" rx="4" fill="#ef4444" stroke="#111111" stroke-width="3"/>
+                    <!-- 귀여운 해골 머리 -->
+                    <path d="M14 31 C14 18, 50 18, 50 31 C50 40, 45 44, 43 46 L43 53 C43 55, 41 56, 39 56 L25 56 C23 56, 21 55, 21 53 L21 46 C19 44, 14 40, 14 31 Z" fill="#ffffff" stroke="#111111" stroke-width="3.5" stroke-linejoin="round"/>
+                    <!-- 눈 (반짝이는 눈) -->
+                    <circle cx="25" cy="34" r="5" fill="#111111"/>
+                    <circle cx="39" cy="34" r="5" fill="#111111"/>
+                    <circle cx="23.5" cy="32.5" r="1.6" fill="#ffffff"/>
+                    <circle cx="37.5" cy="32.5" r="1.6" fill="#ffffff"/>
+                    <!-- 볼터치 -->
+                    <ellipse cx="18.5" cy="38.5" rx="3" ry="1.8" fill="#fca5a5"/>
+                    <ellipse cx="45.5" cy="38.5" rx="3" ry="1.8" fill="#fca5a5"/>
+                    <!-- 하트 모양 코 -->
+                    <path d="M32 39 L29.5 42.5 L34.5 42.5 Z" fill="#111111"/>
+                    <!-- 이빨 줄 -->
+                    <line x1="27" y1="49" x2="27" y2="55" stroke="#111111" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="32" y1="49" x2="32" y2="55" stroke="#111111" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="37" y1="49" x2="37" y2="55" stroke="#111111" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+                <h1 class="main-title">BEAT TRAP</h1>
+            </div>
             <div class="menu-row">
                 <button id="start-pc-btn" class="menu-btn primary" type="button">게임시작</button>
                 <button id="rules-btn" class="menu-btn" type="button">게임규칙</button>
@@ -67,8 +91,8 @@
             </div>
             <div class="modal-body">
                 <div class="rule-item">
-                    <strong>1. 박자 듣고 3 · 2 · 1 · GO!</strong>
-                    <p>화살표 묶음(4개 시작)이 반짝이며 들려주는 박자를 기억한 뒤, <b>3 · 2 · 1 · GO!</b> 신호에 맞춰 같은 리듬으로 방향을 입력하세요.</p>
+                    <strong>1. 외우고 3 · 2 · 1 · GO!</strong>
+                    <p>화살표 묶음(4개 시작)이 반짝이며 들려주는 박자와 방향을 기억하세요. <b>GO!</b> 신호와 함께 화살표가 <b>?</b>로 가려지며, 외운 순서와 리듬대로 입력해야 합니다.</p>
                 </div>
                 <div class="rule-item">
                     <strong>2. 해골 함정 (💀)</strong>
