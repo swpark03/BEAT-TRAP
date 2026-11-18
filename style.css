@@ -836,6 +836,10 @@ body {
     z-index: 50;
 }
 
+.ranking-backdrop {
+    z-index: 70;
+}
+
 .modal-card {
     width: 100%;
     max-width: 720px;

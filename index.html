@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/DungGeunMo.woff" as="font" type="font/woff" crossorigin />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=20261119" />
 </head>
 <body>
     <!-- CRT 스캔라인 & 비네팅 오버레이 -->
@@ -222,18 +222,6 @@
         </div>
     </div>
 
-    <!-- 🏆 명예의 전당 (RANKING) 모달 -->
-    <div id="ranking-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
-        <div class="modal-card">
-            <div class="modal-head">
-                <h2>🏆 HALL OF FAME</h2>
-                <button id="ranking-close-btn" class="close-btn" type="button">✕</button>
-            </div>
-            <div id="ranking-my-summary" class="ranking-my-summary">순위를 불러오는 중...</div>
-            <div id="ranking-list" class="ranking-list"></div>
-        </div>
-    </div>
-
     <!-- GAME OVER 모달 -->
     <div id="gameover-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
         <div class="modal-card gameover-card">
@@ -254,6 +242,18 @@
         </div>
     </div>
 
-    <script src="game.js"></script>
+    <!-- 🏆 명예의 전당 (RANKING) 모달 -->
+    <div id="ranking-modal" class="modal-backdrop ranking-backdrop hidden" role="dialog" aria-modal="true">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h2>🏆 HALL OF FAME</h2>
+                <button id="ranking-close-btn" class="close-btn" type="button">✕</button>
+            </div>
+            <div id="ranking-my-summary" class="ranking-my-summary">순위를 불러오는 중...</div>
+            <div id="ranking-list" class="ranking-list"></div>
+        </div>
+    </div>
+
+    <script src="game.js?v=20261119"></script>
 </body>
 </html>
