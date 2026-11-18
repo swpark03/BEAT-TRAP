@@ -89,6 +89,7 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 12px;
     font-family: 'Press Start 2P', 'DungGeunMo', monospace;
     font-size: clamp(14px, 1.8vw, 21px);
     padding-bottom: 20px;
@@ -105,6 +106,8 @@ body {
     padding: 8px 16px;
     cursor: pointer;
     box-shadow: 0 4px 0 #080a14;
+    white-space: nowrap;
+    flex-shrink: 0;
 }
 
 .top-bar-btn:hover {
@@ -115,11 +118,13 @@ body {
 .credit-text {
     color: var(--neon-cyan);
     text-shadow: 0 0 10px rgba(0, 245, 212, 0.6);
+    white-space: nowrap;
 }
 
 .insert-coin {
     color: var(--neon-yellow);
     text-shadow: 0 0 14px rgba(254, 228, 64, 0.85);
+    white-space: nowrap;
 }
 
 .blink {
@@ -1014,64 +1019,220 @@ body {
 
 /* 모바일 화면 대응 */
 @media (max-width: 768px) {
+    .title-screen {
+        padding: 12px;
+        height: 100dvh;
+    }
     .arcade-cabinet-frame {
-        padding: 24px 18px 32px;
-        gap: 32px;
+        padding: 20px 14px 26px;
+        gap: 26px;
+        border-width: 4px;
+        border-radius: 20px;
+    }
+    .arcade-top-bar {
+        font-size: 11px;
+        gap: 8px;
+        padding-bottom: 14px;
+    }
+    .top-bar-btn {
+        font-size: 13px;
+        padding: 6px 10px;
+        border-width: 2.5px;
+        border-radius: 8px;
+    }
+    .title-box {
+        gap: 28px;
+        width: 100%;
+    }
+    .title-logo-wrap {
+        width: 100%;
+        padding-top: 26px;
     }
     .cute-skull-badge {
-        width: 52px;
-        height: 52px;
-        left: -32px;
-        top: -18px;
+        width: 46px;
+        height: 46px;
+        left: 4px;
+        top: -10px;
+    }
+    .sub-badge {
+        font-size: 10px;
+        letter-spacing: 0.08em;
+        padding: 6px 10px;
+        text-align: center;
+    }
+    .main-title {
+        font-size: clamp(32px, 9.5vw, 44px);
+        text-align: center;
+        text-shadow:
+            4px 4px 0px var(--neon-pink),
+            8px 8px 0px #000000,
+            0 0 24px rgba(254, 228, 64, 0.55);
     }
     .menu-row {
-        gap: 10px;
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
     }
     .menu-btn {
-        min-width: calc(96px * var(--btn-scale));
-        padding: calc(14px * var(--btn-scale)) calc(14px * var(--btn-scale));
-        font-size: calc(16px * var(--btn-scale));
+        width: 100%;
+        min-width: 0;
+        padding: calc(13px * var(--btn-scale)) 6px;
+        font-size: clamp(12.5px, 3.6vw, 15px);
         border-width: 3px;
+        border-radius: 12px;
+        box-shadow: 0 6px 0 #090b16;
+    }
+    .menu-btn.primary {
+        box-shadow: 0 6px 0 #900c45, 0 0 18px rgba(255, 42, 133, 0.45);
+    }
+    .menu-btn.accent {
+        box-shadow: 0 6px 0 #005f73, 0 0 18px rgba(0, 245, 212, 0.38);
+    }
+    .arcade-Prompt {
+        font-size: 10.5px;
+        text-align: center;
+        line-height: 1.5;
     }
     .game-screen {
-        padding: 16px;
-        gap: 14px;
+        height: 100dvh;
+        padding: 10px 12px;
+        gap: 12px;
+    }
+    .game-header {
+        padding: 10px 12px;
+        border-width: 3px;
+        border-radius: 14px;
     }
     .header-actions {
-        gap: 6px;
+        gap: 5px;
     }
     .hud-center {
-        gap: 12px;
+        gap: 10px;
     }
     .score-display.sub-stat {
         display: none;
     }
+    .score-label {
+        font-size: 9px;
+    }
+    .score-value {
+        font-size: 24px;
+    }
     .text-btn {
-        padding: 8px 10px;
-        font-size: 14px;
+        padding: 7px 9px;
+        font-size: 12.5px;
+        border-width: 2px;
+        border-radius: 8px;
+        box-shadow: 0 3px 0 #080a14;
     }
     .stage {
-        height: 300px;
-        padding: 20px 14px;
+        height: clamp(220px, 37dvh, 295px);
+        padding: 16px 10px;
+        border-width: 4px;
+        border-radius: 18px;
+    }
+    .countdown {
+        top: 12px;
+        font-size: 32px;
+    }
+    .judge-text {
+        font-size: 17px;
+        min-height: 26px;
+        margin-bottom: 14px;
+    }
+    .arrow-container {
+        gap: calc(9px * var(--btn-scale));
+        min-height: calc(76px * var(--btn-scale));
     }
     .arrow-card {
-        width: calc(64px * var(--btn-scale));
-        height: calc(74px * var(--btn-scale));
-        font-size: calc(32px * var(--btn-scale));
+        width: calc(58px * var(--btn-scale));
+        height: calc(68px * var(--btn-scale));
+        font-size: calc(28px * var(--btn-scale));
         border-width: 3px;
+        border-radius: 12px;
+        box-shadow: 0 6px 0 #0b0e1d;
     }
     .arrow-card .skull {
-        width: calc(28px * var(--btn-scale));
-        height: calc(28px * var(--btn-scale));
-        font-size: calc(16px * var(--btn-scale));
-        top: -10px;
-        right: -10px;
+        width: calc(24px * var(--btn-scale));
+        height: calc(24px * var(--btn-scale));
+        font-size: calc(14px * var(--btn-scale));
+        top: -8px;
+        right: -8px;
+        border-width: 2px;
+        border-radius: 7px;
+    }
+    .stage-lives {
+        bottom: 12px;
+        right: 14px;
+        font-size: 24px;
+        gap: 6px;
     }
     .nintendo-dpad {
-        width: calc(174px * var(--btn-scale));
-        height: calc(174px * var(--btn-scale));
+        width: calc(176px * var(--btn-scale));
+        height: calc(176px * var(--btn-scale));
+        max-width: 215px;
+        max-height: 215px;
     }
     .dpad-btn {
-        font-size: calc(20px * var(--btn-scale));
+        font-size: calc(22px * var(--btn-scale));
+        border-width: 3px;
+    }
+    .modal-backdrop {
+        padding: 14px;
+    }
+    .modal-card {
+        padding: 20px 18px;
+        border-width: 4px;
+        border-radius: 16px;
+        max-height: 88dvh;
+        overflow-y: auto;
+    }
+    .modal-head {
+        margin-bottom: 14px;
+        padding-bottom: 10px;
+    }
+    .modal-head h2 {
+        font-size: 18px;
+    }
+    .close-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 18px;
+    }
+    .rule-item,
+    .setting-item {
+        padding: 12px 14px;
+    }
+    .rule-item strong {
+        font-size: 15px;
+    }
+    .rule-item p {
+        font-size: 14px;
+    }
+    .setting-label-row strong {
+        font-size: 16px;
+    }
+    .setting-val {
+        font-size: 15px;
+    }
+    .modal-pause-title,
+    .gameover-title {
+        font-size: 28px;
+    }
+    .pause-desc {
+        font-size: 15px;
+    }
+    .final-stats {
+        padding: 14px;
+        font-size: 16px;
+    }
+    .gameover-btn {
+        padding: 14px 16px;
+        font-size: 17px;
+        border-width: 3px;
+    }
+    .detail-link {
+        font-size: 15px;
     }
 }
