@@ -8,7 +8,7 @@
     <meta name="google-adsense-account" content="ca-pub-2624815128617239" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2624815128617239"
          crossorigin="anonymous"></script>
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=20261119b" />
     <style>
         body {
             overflow-y: auto;
@@ -83,24 +83,25 @@
                 <ul>
                     <li>화면 중앙에 화살표 묶음(4개 시작)이 나타나며 <strong>LISTEN</strong> 단계에서 박자와 신호음을 들려줍니다.</li>
                     <li>박자 제시가 끝나면 <strong>3 → 2 → 1 → GO!</strong> 카운트다운이 표시되고, <strong>GO!</strong> 순간 일부 카드가 랜덤하게 <code>?</code> 박스로 가려집니다 (단계별 5% → 최대 20%).</li>
-                    <li>외운 방향(해골은 반대 방향)과 리듬 그대로 입력하면 카드가 하나씩 열리며 <strong>SUCCESS!</strong>로 통과합니다.</li>
+                    <li>외운 방향(함정 규칙 적용)과 리듬 그대로 입력하면 카드가 하나씩 열리며 <strong>SUCCESS!</strong>로 통과합니다.</li>
                 </ul>
             </section>
 
             <section>
-                <h2>2. 해골 함정 (💀)</h2>
+                <h2>2. 함정 규칙: 💀 해골(1·2막) &amp; 90° 회전(3막)</h2>
                 <ul>
-                    <li>화살표 카드 우측 상단 모서리에 <strong>💀 해골</strong>이 붙어 있으면 정반대 방향을 입력해야 합니다.</li>
-                    <li>예: <code>←💀</code> 화살표는 오른쪽(<code>→</code>)을 입력해야 정답입니다.</li>
+                    <li><strong>1·2막 해골 함정 (💀):</strong> 카드 우측 상단에 <strong>💀 해골</strong>이 붙어 있으면 정반대 방향을 입력해야 합니다. (예: <code>←💀</code> → <code>→</code>)</li>
+                    <li><strong>3막 90° 회전 함정 (↻ / ↺ 90°):</strong> 상하좌우 7단계까지 돌파하면 해골 대신 <strong>시계 방향(↻ 90°)</strong> 또는 <strong>반시계 방향(↺ 90°)</strong> 회전 박스가 등장합니다.</li>
+                    <li>화살표를 표시된 방향으로 <strong>90° 회전한 키</strong>를 입력해야 정답입니다. (예: <code>↑</code> + 시계 <code>↻ 90°</code> → <code>→</code> / <code>↑</code> + 반시계 <code>↺ 90°</code> → <code>←</code>)</li>
                 </ul>
             </section>
 
             <section>
-                <h2>3. 속도 변화 · 엇박 · 4방향 확장</h2>
+                <h2>3. 속도 변화 · 엇박 · 3막 단계 진행</h2>
                 <ul>
                     <li>후반부로 갈수록 BPM이 빨라지며 매 판마다 다른 엇박 패턴이 등장하므로 LISTEN 단계의 리듬에 집중해야 합니다.</li>
                     <li>4번 성공할 때마다 화살표 개수가 1개씩 늘어납니다 (4개 → 7개).</li>
-                    <li>7개 단계 돌파 후에는 다시 4개로 줄어드는 대신 상·하·좌·우 4방향 화살표가 모두 등장합니다.</li>
+                    <li><strong>1막:</strong> 좌·우 2방향(4→7개, 💀 해골) → <strong>2막:</strong> 상·하·좌·우 4방향(4→7개, 💀 해골) → <strong>3막(최종):</strong> 상·하·좌·우 4방향 4개부터 다시 시작하며 <strong>90° 회전 함정만</strong> 등장합니다.</li>
                 </ul>
             </section>
 

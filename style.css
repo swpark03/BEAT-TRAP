@@ -621,7 +621,8 @@ body {
     transition: transform 0.08s ease, border-color 0.08s ease, background 0.08s ease;
 }
 
-.arrow-card .skull {
+.arrow-card .skull,
+.arrow-card .trap-badge {
     position: absolute;
     top: -18px;
     right: -18px;
@@ -635,6 +636,36 @@ body {
     align-items: center;
     justify-content: center;
     box-shadow: 0 5px 0 #000000;
+}
+
+.arrow-card .trap-badge {
+    flex-direction: column;
+    gap: 1px;
+    color: #ffffff;
+    line-height: 1;
+    padding: 2px;
+}
+
+.arrow-card .trap-badge.rot-cw {
+    background: #06b6d4;
+}
+
+.arrow-card .trap-badge.rot-ccw {
+    background: #f97316;
+}
+
+.arrow-card .trap-badge .rot-svg {
+    width: calc(22px * var(--btn-scale));
+    height: calc(22px * var(--btn-scale));
+    display: block;
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.55));
+}
+
+.arrow-card .trap-badge .rot-deg {
+    font-size: calc(11px * var(--btn-scale));
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
 }
 
 .arrow-card.beat-active {
@@ -654,7 +685,8 @@ body {
     box-shadow: 0 10px 0 #78350f, inset 0 3px 0 rgba(255, 255, 255, 0.35);
 }
 
-.arrow-card.blind .skull {
+.arrow-card.blind .skull,
+.arrow-card.blind .trap-badge {
     display: none;
 }
 
@@ -1316,14 +1348,22 @@ body {
         border-radius: 12px;
         box-shadow: 0 6px 0 #0b0e1d;
     }
-    .arrow-card .skull {
-        width: calc(24px * var(--btn-scale));
-        height: calc(24px * var(--btn-scale));
+    .arrow-card .skull,
+    .arrow-card .trap-badge {
+        width: calc(26px * var(--btn-scale));
+        height: calc(26px * var(--btn-scale));
         font-size: calc(14px * var(--btn-scale));
-        top: -8px;
-        right: -8px;
+        top: -9px;
+        right: -9px;
         border-width: 2px;
         border-radius: 7px;
+    }
+    .arrow-card .trap-badge .rot-svg {
+        width: calc(13px * var(--btn-scale));
+        height: calc(13px * var(--btn-scale));
+    }
+    .arrow-card .trap-badge .rot-deg {
+        font-size: calc(8px * var(--btn-scale));
     }
     .stage-lives {
         bottom: 12px;
