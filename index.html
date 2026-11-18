@@ -24,7 +24,10 @@
             <div class="arcade-top-bar">
                 <span class="credit-text">1UP &nbsp;00</span>
                 <span class="insert-coin blink">INSERT COIN</span>
-                <button id="title-settings-btn" class="top-bar-btn" type="button">⚙ 설정</button>
+                <div class="top-bar-actions">
+                    <button id="title-ranking-btn" class="top-bar-btn gold" type="button">🏆 랭킹</button>
+                    <button id="title-settings-btn" class="top-bar-btn" type="button">⚙ 설정</button>
+                </div>
             </div>
 
             <div class="title-box">
@@ -219,11 +222,27 @@
         </div>
     </div>
 
+    <!-- 🏆 명예의 전당 (RANKING) 모달 -->
+    <div id="ranking-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h2>🏆 HALL OF FAME</h2>
+                <button id="ranking-close-btn" class="close-btn" type="button">✕</button>
+            </div>
+            <div id="ranking-my-summary" class="ranking-my-summary">순위를 불러오는 중...</div>
+            <div id="ranking-list" class="ranking-list"></div>
+        </div>
+    </div>
+
     <!-- GAME OVER 모달 -->
     <div id="gameover-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
         <div class="modal-card gameover-card">
             <h2 class="gameover-title">GAME OVER</h2>
             <div id="final-stats" class="final-stats"></div>
+            <div class="rank-submit-row">
+                <input id="rank-nickname" class="rank-input" type="text" maxlength="10" placeholder="닉네임 (최대 10자)" autocomplete="off" />
+                <button id="rank-submit-btn" class="rank-btn" type="button">🏆 랭킹 등록</button>
+            </div>
             <div class="gameover-actions">
                 <button id="revive-ad-btn" class="gameover-btn ad-revive" type="button">📺 광고보고 코인 넣기 (♥+1 · 1회)</button>
                 <div class="gameover-sub-row">
@@ -231,7 +250,7 @@
                     <button id="share-btn" class="gameover-btn" type="button">SNS 공유</button>
                 </div>
             </div>
-            <div id="share-toast" class="share-toast hidden">기록이 복사되었습니다! SNS나 단톡방에 붙여넣으세요.</div>
+            <div id="share-toast" class="share-toast hidden">최고기록 사진이 저장 &amp; 기록이 복사되었습니다! 인스타에 올려보세요.</div>
         </div>
     </div>
 

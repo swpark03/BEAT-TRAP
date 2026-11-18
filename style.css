@@ -96,6 +96,13 @@ body {
     border-bottom: 3px dashed rgba(0, 245, 212, 0.35);
 }
 
+.top-bar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
 .top-bar-btn {
     font-family: 'DungGeunMo', monospace;
     font-size: clamp(15px, 1.8vw, 22px);
@@ -108,6 +115,16 @@ body {
     box-shadow: 0 4px 0 #080a14;
     white-space: nowrap;
     flex-shrink: 0;
+}
+
+.top-bar-btn.gold {
+    color: var(--neon-yellow);
+    border-color: var(--neon-yellow);
+}
+
+.top-bar-btn.gold:hover {
+    background: var(--neon-yellow);
+    color: #090a14;
 }
 
 .top-bar-btn:hover {
@@ -1030,6 +1047,132 @@ body {
     border-radius: 10px;
 }
 
+/* 랭킹 등록 & 명예의 전당 (HALL OF FAME) */
+.rank-submit-row {
+    width: 100%;
+    display: flex;
+    gap: 10px;
+}
+
+.rank-input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 16px;
+    font-family: 'DungGeunMo', sans-serif;
+    font-size: 20px;
+    color: #ffffff;
+    background: #0d1021;
+    border: 3px solid #485696;
+    border-radius: 12px;
+    outline: none;
+}
+
+.rank-input:focus {
+    border-color: var(--neon-yellow);
+}
+
+.rank-btn {
+    padding: 14px 18px;
+    font-family: 'DungGeunMo', sans-serif;
+    font-size: 20px;
+    border-radius: 12px;
+    border: 3px solid var(--neon-yellow);
+    background: #2b2342;
+    color: var(--neon-yellow);
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: 0 5px 0 #090b16;
+}
+
+.rank-btn:hover {
+    background: var(--neon-yellow);
+    color: #090a14;
+}
+
+.ranking-my-summary {
+    background: #0d1021;
+    border: 3px solid var(--neon-yellow);
+    border-radius: 14px;
+    padding: 16px 18px;
+    font-size: 20px;
+    line-height: 1.6;
+    color: #f8fafc;
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.ranking-my-summary strong {
+    color: var(--neon-yellow);
+}
+
+.ranking-my-summary .pct-pill {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--neon-pink);
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.ranking-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 360px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.ranking-row {
+    display: grid;
+    grid-template-columns: 58px 1fr auto auto;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: #1d2242;
+    border: 2.5px solid #323b6b;
+    border-radius: 12px;
+    font-size: 19px;
+}
+
+.ranking-row.me {
+    border-color: var(--neon-cyan);
+    background: rgba(0, 245, 212, 0.14);
+}
+
+.ranking-row .r-pos {
+    font-family: 'Press Start 2P', 'DungGeunMo', monospace;
+    font-size: 16px;
+    color: var(--neon-yellow);
+}
+
+.ranking-row .r-name {
+    color: #ffffff;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ranking-row .r-score {
+    font-family: 'Press Start 2P', 'DungGeunMo', monospace;
+    font-size: 17px;
+    color: var(--neon-cyan);
+}
+
+.ranking-row .r-combo {
+    font-size: 15px;
+    color: var(--neon-green);
+}
+
+.ranking-empty {
+    text-align: center;
+    padding: 26px 12px;
+    font-size: 18px;
+    color: #94a3b8;
+    line-height: 1.6;
+}
+
 /* 모바일 화면 대응 */
 @media (max-width: 768px) {
     .title-screen {
@@ -1047,9 +1190,12 @@ body {
         gap: 8px;
         padding-bottom: 14px;
     }
+    .top-bar-actions {
+        gap: 6px;
+    }
     .top-bar-btn {
-        font-size: 13px;
-        padding: 6px 10px;
+        font-size: 12.5px;
+        padding: 6px 9px;
         border-width: 2.5px;
         border-radius: 8px;
     }
@@ -1244,6 +1390,27 @@ body {
         padding: 14px 16px;
         font-size: 17px;
         border-width: 3px;
+    }
+    .rank-submit-row {
+        gap: 8px;
+    }
+    .rank-input,
+    .rank-btn {
+        padding: 11px 12px;
+        font-size: 15px;
+    }
+    .ranking-my-summary {
+        padding: 12px;
+        font-size: 15px;
+    }
+    .ranking-row {
+        grid-template-columns: 44px 1fr auto;
+        gap: 8px;
+        padding: 10px 12px;
+        font-size: 15px;
+    }
+    .ranking-row .r-combo {
+        display: none;
     }
     .detail-link {
         font-size: 15px;
