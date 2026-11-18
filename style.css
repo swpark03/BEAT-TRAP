@@ -621,67 +621,20 @@ body {
     transition: transform 0.08s ease, border-color 0.08s ease, background 0.08s ease;
 }
 
-.arrow-card .skull,
-.arrow-card .trap-badge {
+.arrow-card .skull {
     position: absolute;
-    top: -18px;
-    right: -18px;
-    font-size: calc(26px * var(--btn-scale));
-    width: calc(46px * var(--btn-scale));
-    height: calc(46px * var(--btn-scale));
+    top: -14px;
+    right: -14px;
+    font-size: calc(21px * var(--btn-scale));
+    width: calc(38px * var(--btn-scale));
+    height: calc(38px * var(--btn-scale));
     background: var(--neon-pink);
-    border: 3.5px solid #ffffff;
+    border: 3px solid #ffffff;
     border-radius: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
     box-shadow: 0 5px 0 #000000;
-}
-
-.arrow-card .trap-badge {
-    color: #ffffff;
-    line-height: 1;
-    padding: 3px;
-}
-
-.arrow-card .trap-badge.rot-cw {
-    background: #06b6d4;
-}
-
-.arrow-card .trap-badge.rot-ccw {
-    background: #f97316;
-}
-
-.arrow-card .trap-badge .rot-svg {
-    width: calc(36px * var(--btn-scale));
-    height: calc(36px * var(--btn-scale));
-    display: block;
-    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.65));
-}
-
-.arrow-card .rot-card-deg {
-    position: absolute;
-    top: -17px;
-    left: 4px;
-    padding: 2px 9px;
-    border-radius: 10px;
-    border: 3px solid #ffffff;
-    font-size: calc(21px * var(--btn-scale));
-    font-weight: 900;
-    line-height: 1.1;
-    color: #ffffff;
-    text-shadow: 0 2px 2px rgba(0, 0, 0, 0.8);
-    box-shadow: 0 4px 0 #000000;
-    letter-spacing: -0.04em;
-    z-index: 2;
-}
-
-.arrow-card .rot-card-deg.rot-cw {
-    background: #06b6d4;
-}
-
-.arrow-card .rot-card-deg.rot-ccw {
-    background: #f97316;
 }
 
 .arrow-card.beat-active {
@@ -701,9 +654,7 @@ body {
     box-shadow: 0 10px 0 #78350f, inset 0 3px 0 rgba(255, 255, 255, 0.35);
 }
 
-.arrow-card.blind .skull,
-.arrow-card.blind .trap-badge,
-.arrow-card.blind .rot-card-deg {
+.arrow-card.blind .skull {
     display: none;
 }
 
@@ -1432,28 +1383,14 @@ body {
         border-radius: 12px;
         box-shadow: 0 6px 0 #0b0e1d;
     }
-    .arrow-card .skull,
-    .arrow-card .trap-badge {
-        width: calc(28px * var(--btn-scale));
-        height: calc(28px * var(--btn-scale));
+    .arrow-card .skull {
+        width: calc(26px * var(--btn-scale));
+        height: calc(26px * var(--btn-scale));
         font-size: calc(14px * var(--btn-scale));
         top: -10px;
         right: -9px;
         border-width: 2px;
         border-radius: 8px;
-    }
-    .arrow-card .trap-badge .rot-svg {
-        width: calc(21px * var(--btn-scale));
-        height: calc(21px * var(--btn-scale));
-    }
-    .arrow-card .rot-card-deg {
-        top: -11px;
-        left: -4px;
-        padding: 1px 5px;
-        font-size: calc(13px * var(--btn-scale));
-        border-width: 2px;
-        border-radius: 6px;
-        box-shadow: 0 3px 0 #000000;
     }
     .stage-rank-badge {
         bottom: 12px;
