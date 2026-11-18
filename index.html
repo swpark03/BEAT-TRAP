@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/DungGeunMo.woff" as="font" type="font/woff" crossorigin />
-    <link rel="stylesheet" href="style.css?v=20261119c" />
+    <link rel="stylesheet" href="style.css?v=20261119d" />
 </head>
 <body>
     <!-- CRT 스캔라인 & 비네팅 오버레이 -->
@@ -109,6 +109,12 @@
                 <div id="rhythm-bar" class="progress-fill"></div>
             </div>
 
+            <div id="stage-rank-badge" class="stage-rank-badge rank-c" aria-label="현재 콤보 랭크 및 타당 점수">
+                <span id="stage-rank-letter" class="rank-letter">RANK C</span>
+                <span id="stage-rank-pts" class="rank-pts">+1점</span>
+                <span id="stage-rank-combo" class="rank-combo">0C</span>
+            </div>
+
             <div id="lives" class="stage-lives" aria-label="남은 목숨">
                 <span class="heart">♥</span><span class="heart">♥</span><span class="heart">♥</span>
             </div>
@@ -191,8 +197,8 @@
                     <p><b>4번 성공마다</b> 화살표가 1개씩 늘어납니다 (4개 → <b>최대 6개</b>).<br /><b>1막</b> 좌우 2방향(💀) → <b>2막</b> 상하좌우 4방향(💀) → <b>3막</b> 상하좌우 4방향(4개부터 다시 시작 · 90° 회전 전용)으로 진행됩니다.</p>
                 </div>
                 <div class="rule-item">
-                    <strong>4. 점수 &amp; 콤보 보너스</strong>
-                    <p>1입력당 +1점, 연속 성공 시 10콤보마다 <b>+10, +20, +30...</b> 보너스 점수를 얻습니다. 목숨은 3개입니다.</p>
+                    <strong>4. 콤보 랭크 &amp; 타당 점수 (C → B → A → S)</strong>
+                    <p>연속 콤보에 따라 실시간 랭크와 1타당 점수가 올라갑니다: <b>C</b>(0~9C: +1점) → <b>B</b>(10~29C: +2점) → <b>A</b>(30~59C: +3점) → <b>S</b>(60C~: +4점). 목숨은 3개이며, 광고 부활 시 기존 콤보·랭크가 유지됩니다!</p>
                 </div>
                 <div class="modal-foot">
                     <a href="guide.html" class="detail-link">상세 공략 페이지 열기 →</a>
@@ -254,6 +260,6 @@
         </div>
     </div>
 
-    <script src="game.js?v=20261119c"></script>
+    <script src="game.js?v=20261119d"></script>
 </body>
 </html>

@@ -750,6 +750,73 @@ body {
     transition: width 0.06s linear;
 }
 
+.stage-rank-badge {
+    position: absolute;
+    bottom: 24px;
+    left: 28px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    border: 3px solid #64748b;
+    background: rgba(15, 23, 42, 0.88);
+    box-shadow: 0 4px 0 #000000;
+    z-index: 3;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stage-rank-badge .rank-letter {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    color: #e2e8f0;
+}
+
+.stage-rank-badge .rank-pts {
+    font-weight: 900;
+    font-size: 16px;
+    color: #cbd5e1;
+}
+
+.stage-rank-badge .rank-combo {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+.stage-rank-badge.rank-b {
+    border-color: var(--neon-cyan);
+    box-shadow: 0 4px 0 #000000, 0 0 14px rgba(0, 245, 212, 0.45);
+}
+
+.stage-rank-badge.rank-b .rank-letter,
+.stage-rank-badge.rank-b .rank-pts {
+    color: var(--neon-cyan);
+}
+
+.stage-rank-badge.rank-a {
+    border-color: var(--neon-pink);
+    box-shadow: 0 4px 0 #000000, 0 0 16px rgba(255, 42, 133, 0.55);
+}
+
+.stage-rank-badge.rank-a .rank-letter,
+.stage-rank-badge.rank-a .rank-pts {
+    color: var(--neon-pink);
+}
+
+.stage-rank-badge.rank-s {
+    border-color: var(--neon-yellow);
+    background: linear-gradient(135deg, rgba(66, 32, 6, 0.92), rgba(15, 23, 42, 0.94));
+    box-shadow: 0 4px 0 #000000, 0 0 22px rgba(254, 228, 64, 0.72);
+}
+
+.stage-rank-badge.rank-s .rank-letter,
+.stage-rank-badge.rank-s .rank-pts {
+    color: var(--neon-yellow);
+    text-shadow: 0 0 10px rgba(254, 228, 64, 0.7);
+}
+
 /* 우측 하단 픽셀 하트 목숨 */
 .stage-lives {
     position: absolute;
@@ -1364,6 +1431,23 @@ body {
     }
     .arrow-card .trap-badge .rot-deg {
         font-size: calc(8px * var(--btn-scale));
+    }
+    .stage-rank-badge {
+        bottom: 12px;
+        left: 12px;
+        padding: 5px 9px;
+        gap: 6px;
+        border-width: 2px;
+        border-radius: 9px;
+    }
+    .stage-rank-badge .rank-letter {
+        font-size: 9.5px;
+    }
+    .stage-rank-badge .rank-pts {
+        font-size: 12px;
+    }
+    .stage-rank-badge .rank-combo {
+        font-size: 9px;
     }
     .stage-lives {
         bottom: 12px;
