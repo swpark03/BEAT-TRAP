@@ -3,42 +3,64 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-    <title>BEAT TRAP</title>
+    <title>BEAT TRAP - RETRO ARCADE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/DungGeunMo.woff" as="font" type="font/woff" crossorigin />
     <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <!-- 첫 화면: 흰 배경 풀스크린 + 제목 + 가로 3버튼 -->
+    <!-- CRT 스캔라인 & 비네팅 오버레이 -->
+    <div class="crt-overlay" aria-hidden="true"></div>
+
+    <!-- 첫 화면: 레트로 아케이드 타이틀 스크린 -->
     <section id="title-screen" class="title-screen">
-        <div class="title-box">
-            <div class="title-logo-wrap">
-                <svg class="cute-skull-badge" viewBox="0 0 64 64" width="46" height="46" aria-hidden="true">
-                    <!-- 헤드폰 아치 -->
-                    <path d="M10 32 C10 15, 54 15, 54 32" fill="none" stroke="#111111" stroke-width="4.5" stroke-linecap="round"/>
-                    <rect x="5" y="26" width="8" height="15" rx="4" fill="#ef4444" stroke="#111111" stroke-width="3"/>
-                    <rect x="51" y="26" width="8" height="15" rx="4" fill="#ef4444" stroke="#111111" stroke-width="3"/>
-                    <!-- 귀여운 해골 머리 -->
-                    <path d="M14 31 C14 18, 50 18, 50 31 C50 40, 45 44, 43 46 L43 53 C43 55, 41 56, 39 56 L25 56 C23 56, 21 55, 21 53 L21 46 C19 44, 14 40, 14 31 Z" fill="#ffffff" stroke="#111111" stroke-width="3.5" stroke-linejoin="round"/>
-                    <!-- 눈 (반짝이는 눈) -->
-                    <circle cx="25" cy="34" r="5" fill="#111111"/>
-                    <circle cx="39" cy="34" r="5" fill="#111111"/>
-                    <circle cx="23.5" cy="32.5" r="1.6" fill="#ffffff"/>
-                    <circle cx="37.5" cy="32.5" r="1.6" fill="#ffffff"/>
-                    <!-- 볼터치 -->
-                    <ellipse cx="18.5" cy="38.5" rx="3" ry="1.8" fill="#fca5a5"/>
-                    <ellipse cx="45.5" cy="38.5" rx="3" ry="1.8" fill="#fca5a5"/>
-                    <!-- 하트 모양 코 -->
-                    <path d="M32 39 L29.5 42.5 L34.5 42.5 Z" fill="#111111"/>
-                    <!-- 이빨 줄 -->
-                    <line x1="27" y1="49" x2="27" y2="55" stroke="#111111" stroke-width="3" stroke-linecap="round"/>
-                    <line x1="32" y1="49" x2="32" y2="55" stroke="#111111" stroke-width="3" stroke-linecap="round"/>
-                    <line x1="37" y1="49" x2="37" y2="55" stroke="#111111" stroke-width="3" stroke-linecap="round"/>
-                </svg>
-                <h1 class="main-title">BEAT TRAP</h1>
+        <div class="arcade-cabinet-frame">
+            <div class="arcade-top-bar">
+                <span class="credit-text">1UP &nbsp;00</span>
+                <span class="insert-coin blink">INSERT COIN</span>
+                <button id="title-settings-btn" class="top-bar-btn" type="button">⚙ 설정</button>
             </div>
-            <div class="menu-row">
-                <button id="start-pc-btn" class="menu-btn primary" type="button">게임시작</button>
-                <button id="rules-btn" class="menu-btn" type="button">게임규칙</button>
-                <button id="start-mobile-btn" class="menu-btn" type="button">모바일버전</button>
+
+            <div class="title-box">
+                <div class="title-logo-wrap">
+                    <!-- 제목 왼쪽 위 모서리: 헤드폰 쓴 귀여운 레트로 해골 아이콘 -->
+                    <svg class="cute-skull-badge" viewBox="0 0 64 64" width="56" height="56" aria-hidden="true">
+                        <!-- 네온 헤드폰 아치 -->
+                        <path d="M10 32 C10 14, 54 14, 54 32" fill="none" stroke="#00f5d4" stroke-width="5" stroke-linecap="square"/>
+                        <rect x="4" y="25" width="9" height="16" rx="3" fill="#ff2a85" stroke="#111111" stroke-width="3"/>
+                        <rect x="51" y="25" width="9" height="16" rx="3" fill="#ff2a85" stroke="#111111" stroke-width="3"/>
+                        <!-- 귀여운 해골 머리 -->
+                        <path d="M14 31 C14 17, 50 17, 50 31 C50 40, 45 44, 43 46 L43 54 C43 56, 41 57, 39 57 L25 57 C23 57, 21 56, 21 54 L21 46 C19 44, 14 40, 14 31 Z" fill="#fffbeb" stroke="#111111" stroke-width="3.5" stroke-linejoin="round"/>
+                        <!-- 반짝이는 아케이드 눈 -->
+                        <circle cx="25" cy="34" r="5.2" fill="#111111"/>
+                        <circle cx="39" cy="34" r="5.2" fill="#111111"/>
+                        <rect x="22.5" y="31" width="3" height="3" fill="#00f5d4"/>
+                        <rect x="36.5" y="31" width="3" height="3" fill="#00f5d4"/>
+                        <!-- 귀여운 볼터치 -->
+                        <rect x="16" y="38" width="5" height="3" rx="1.5" fill="#ff6b9d"/>
+                        <rect x="43" y="38" width="5" height="3" rx="1.5" fill="#ff6b9d"/>
+                        <!-- 코 -->
+                        <path d="M32 38.5 L29.5 42.5 L34.5 42.5 Z" fill="#111111"/>
+                        <!-- 이빨 -->
+                        <line x1="27" y1="49" x2="27" y2="56" stroke="#111111" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="32" y1="49" x2="32" y2="56" stroke="#111111" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="37" y1="49" x2="37" y2="56" stroke="#111111" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                    <div class="title-stack">
+                        <span class="sub-badge">16-BIT RHYTHM MEMORY ACTION</span>
+                        <h1 class="main-title" data-text="BEAT TRAP">BEAT TRAP</h1>
+                    </div>
+                </div>
+
+                <div class="menu-row">
+                    <button id="start-pc-btn" class="menu-btn primary" type="button">▶ 게임시작</button>
+                    <button id="rules-btn" class="menu-btn" type="button">? 게임규칙</button>
+                    <button id="start-mobile-btn" class="menu-btn accent" type="button">✚ 모바일버전</button>
+                </div>
+
+                <p class="arcade-Prompt">PRESS BUTTON TO START · SOUND ON 🔊</p>
             </div>
         </div>
     </section>
@@ -46,18 +68,34 @@
     <!-- 인게임 화면 -->
     <main id="game-screen" class="game-screen hidden">
         <header class="game-header">
-            <button id="home-btn" class="text-btn" type="button">← 처음으로</button>
-            <div class="score-display">
-                <span class="score-label">SCORE</span>
-                <span id="score" class="score-value">0</span>
+            <button id="home-btn" class="text-btn" type="button">◀ EXIT</button>
+            <div class="hud-center">
+                <div class="score-display">
+                    <span class="score-label">1P SCORE</span>
+                    <span id="score" class="score-value">0</span>
+                </div>
+                <div class="score-display sub-stat">
+                    <span class="score-label">HI-SCORE</span>
+                    <span id="best-score" class="score-value sub">0</span>
+                </div>
+                <div class="score-display sub-stat">
+                    <span class="score-label">COMBO</span>
+                    <span id="combo-count" class="score-value combo">0</span>
+                </div>
             </div>
-            <button id="ingame-rules-btn" class="text-btn" type="button">게임규칙</button>
+            <div class="header-actions">
+                <button id="pause-btn" class="text-btn" type="button">⏸ 일시정지</button>
+                <button id="settings-btn" class="text-btn" type="button">⚙ 설정</button>
+                <button id="ingame-rules-btn" class="text-btn" type="button">RULES</button>
+            </div>
         </header>
 
         <section class="stage">
+            <div class="stage-grid-bg" aria-hidden="true"></div>
+            <div id="fever-banner" class="fever-banner hidden">🔥 FEVER MODE x2 (<span id="fever-sec">10.0</span>s)</div>
             <div id="countdown" class="countdown hidden">3</div>
             <div id="float-layer" class="float-layer"></div>
-            <div id="judge-text" class="judge-text"></div>
+            <div id="judge-text" class="judge-text">READY</div>
 
             <div id="arrow-container" class="arrow-container"></div>
 
@@ -70,7 +108,7 @@
             </div>
         </section>
 
-        <!-- 모바일버전 선택 시 나타나는 닌텐도 스타일 십자키 (PC 마우스 클릭 & 모바일 터치 모두 작동) -->
+        <!-- 모바일버전 선택 시 나타나는 레트로 아케이드 십자키 -->
         <footer id="mobile-pad-area" class="pad-area hidden">
             <div class="nintendo-dpad" role="group" aria-label="방향 컨트롤러">
                 <button class="dpad-btn up" data-dir="UP" type="button" aria-label="위">▲</button>
@@ -82,17 +120,61 @@
         </footer>
     </main>
 
-    <!-- 게임규칙 모달 (수익화용 상세 가이드 페이지 연결 포함) -->
+    <!-- 일시정지 (PAUSE) 모달 -->
+    <div id="pause-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+        <div class="modal-card gameover-card">
+            <h2 class="modal-pause-title">PAUSED</h2>
+            <p class="pause-desc">일시정지 중에는 화살표가 가려지며,<br />계속하기 시 <b>새로운 랜덤 리듬 문제</b>가 출제됩니다.</p>
+            <div class="gameover-actions">
+                <button id="resume-btn" class="gameover-btn primary" type="button">▶ 계속하기</button>
+                <div class="gameover-sub-row">
+                    <button id="pause-retry-btn" class="gameover-btn" type="button">↻ 다시시작</button>
+                    <button id="pause-home-btn" class="gameover-btn" type="button">🏠 처음으로</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 설정 (SETTINGS) 모달 -->
+    <div id="settings-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h2>⚙ SETTINGS</h2>
+                <button id="settings-close-btn" class="close-btn" type="button">✕</button>
+            </div>
+            <div class="modal-body settings-body">
+                <div class="setting-item">
+                    <div class="setting-label-row">
+                        <strong>🔊 소리 크기 (음량)</strong>
+                        <span id="volume-val" class="setting-val">100%</span>
+                    </div>
+                    <input id="volume-slider" class="arcade-slider" type="range" min="0" max="150" step="5" value="100" />
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-label-row">
+                        <strong>🎮 버튼 &amp; 카드 크기</strong>
+                        <span id="scale-val" class="setting-val">100%</span>
+                    </div>
+                    <input id="scale-slider" class="arcade-slider" type="range" min="70" max="135" step="5" value="100" />
+                </div>
+
+                <button id="settings-resume-btn" class="gameover-btn primary settings-confirm-btn" type="button">확인 (게임 계속)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 게임규칙 모달 -->
     <div id="guide-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
         <div class="modal-card">
             <div class="modal-head">
-                <h2>게임규칙</h2>
+                <h2>HOW TO PLAY</h2>
                 <button id="guide-close-btn" class="close-btn" type="button">✕</button>
             </div>
             <div class="modal-body">
                 <div class="rule-item">
-                    <strong>1. 외우고 3 · 2 · 1 · GO!</strong>
-                    <p>화살표 묶음(4개 시작)이 반짝이며 들려주는 박자와 방향을 기억하세요. <b>GO!</b> 신호와 함께 화살표가 <b>?</b>로 가려지며, 외운 순서와 리듬대로 입력해야 합니다.</p>
+                    <strong>1. 보고 외운 뒤 3 · 2 · 1 · GO!</strong>
+                    <p>화살표 묶음(4개 시작)이 반짝이며 들려주는 박자와 방향을 기억하세요. <b>GO!</b>와 함께 일부 화살표가 랜덤하게 <b>?</b> 박스로 가려집니다 (단계별 5% → 최대 20%).</p>
                 </div>
                 <div class="rule-item">
                     <strong>2. 해골 함정 (💀)</strong>
@@ -100,15 +182,27 @@
                 </div>
                 <div class="rule-item">
                     <strong>3. 속도 변화 &amp; 단계 상승</strong>
-                    <p>매 단계마다 속도가 변하고 매 판 엇박이 섞여 등장합니다. 5번 성공마다 화살표가 1개씩 추가되며, 7개 돌파 후에는 <b>상·하·좌·우 4방향</b>으로 확장됩니다.</p>
+                    <p>후반부로 갈수록 BPM이 빨라지며 매 판 엇박이 섞여 등장합니다. <b>4번 성공마다</b> 화살표가 1개씩 추가되며, 7개 돌파 후에는 <b>상·하·좌·우 4방향</b>으로 확장됩니다.</p>
                 </div>
                 <div class="rule-item">
-                    <strong>4. 점수 &amp; 콤보 보너스</strong>
-                    <p>1입력당 +1점, 연속 성공 시 10콤보마다 <b>+10, +20, +30...</b> 추가 점수를 얻습니다. 목숨은 3개입니다.</p>
+                    <strong>4. 점수 · 콤보 보너스 · 🔥 피버 모드</strong>
+                    <p>1입력당 +1점, 10콤보마다 <b>+10, +20...</b> 보너스 점수를 얻습니다. <b>20콤보 달성 시 10초 동안 🔥피버 모드가 발동되어 기본 점수가 2배(+2점)</b>가 되며, 틀리면 피버가 즉시 종료됩니다.</p>
                 </div>
                 <div class="modal-foot">
                     <a href="guide.html" class="detail-link">상세 공략 페이지 열기 →</a>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 광고 시청 카운트다운 모달 (리워드 광고 SDK 연동 자리) -->
+    <div id="ad-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+        <div class="modal-card gameover-card">
+            <h2 class="modal-pause-title">📺 AD PLAYING</h2>
+            <p class="pause-desc">리워드 광고 시청 중입니다...<br />잠시 후 목숨(♥+1)이 충전됩니다!</p>
+            <div id="ad-countdown-num" class="ad-countdown-num">3</div>
+            <div class="ad-progress-bar">
+                <div id="ad-progress-fill" class="ad-progress-fill"></div>
             </div>
         </div>
     </div>
@@ -119,7 +213,7 @@
             <h2 class="gameover-title">GAME OVER</h2>
             <div id="final-stats" class="final-stats"></div>
             <div class="gameover-actions">
-                <button id="revive-ad-btn" class="gameover-btn ad-revive" type="button">📺 광고보고 목숨추가 (♥+1)</button>
+                <button id="revive-ad-btn" class="gameover-btn ad-revive" type="button">📺 광고보고 코인 넣기 (♥+1 · 1회)</button>
                 <div class="gameover-sub-row">
                     <button id="retry-btn" class="gameover-btn primary" type="button">다시하기</button>
                     <button id="share-btn" class="gameover-btn" type="button">SNS 공유</button>
