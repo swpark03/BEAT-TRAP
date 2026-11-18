@@ -639,11 +639,9 @@ body {
 }
 
 .arrow-card .trap-badge {
-    flex-direction: column;
-    gap: 1px;
     color: #ffffff;
     line-height: 1;
-    padding: 2px;
+    padding: 3px;
 }
 
 .arrow-card .trap-badge.rot-cw {
@@ -655,17 +653,35 @@ body {
 }
 
 .arrow-card .trap-badge .rot-svg {
-    width: calc(22px * var(--btn-scale));
-    height: calc(22px * var(--btn-scale));
+    width: calc(36px * var(--btn-scale));
+    height: calc(36px * var(--btn-scale));
     display: block;
-    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.55));
+    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.65));
 }
 
-.arrow-card .trap-badge .rot-deg {
-    font-size: calc(11px * var(--btn-scale));
+.arrow-card .rot-card-deg {
+    position: absolute;
+    top: -17px;
+    left: 4px;
+    padding: 2px 9px;
+    border-radius: 10px;
+    border: 3px solid #ffffff;
+    font-size: calc(21px * var(--btn-scale));
     font-weight: 900;
+    line-height: 1.1;
+    color: #ffffff;
+    text-shadow: 0 2px 2px rgba(0, 0, 0, 0.8);
+    box-shadow: 0 4px 0 #000000;
     letter-spacing: -0.04em;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
+    z-index: 2;
+}
+
+.arrow-card .rot-card-deg.rot-cw {
+    background: #06b6d4;
+}
+
+.arrow-card .rot-card-deg.rot-ccw {
+    background: #f97316;
 }
 
 .arrow-card.beat-active {
@@ -686,7 +702,8 @@ body {
 }
 
 .arrow-card.blind .skull,
-.arrow-card.blind .trap-badge {
+.arrow-card.blind .trap-badge,
+.arrow-card.blind .rot-card-deg {
     display: none;
 }
 
@@ -1417,20 +1434,26 @@ body {
     }
     .arrow-card .skull,
     .arrow-card .trap-badge {
-        width: calc(26px * var(--btn-scale));
-        height: calc(26px * var(--btn-scale));
+        width: calc(28px * var(--btn-scale));
+        height: calc(28px * var(--btn-scale));
         font-size: calc(14px * var(--btn-scale));
-        top: -9px;
+        top: -10px;
         right: -9px;
         border-width: 2px;
-        border-radius: 7px;
+        border-radius: 8px;
     }
     .arrow-card .trap-badge .rot-svg {
-        width: calc(13px * var(--btn-scale));
-        height: calc(13px * var(--btn-scale));
+        width: calc(21px * var(--btn-scale));
+        height: calc(21px * var(--btn-scale));
     }
-    .arrow-card .trap-badge .rot-deg {
-        font-size: calc(8px * var(--btn-scale));
+    .arrow-card .rot-card-deg {
+        top: -11px;
+        left: -4px;
+        padding: 1px 5px;
+        font-size: calc(13px * var(--btn-scale));
+        border-width: 2px;
+        border-radius: 6px;
+        box-shadow: 0 3px 0 #000000;
     }
     .stage-rank-badge {
         bottom: 12px;
