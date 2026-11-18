@@ -432,12 +432,25 @@ body {
     100% { transform: scale(1.06); }
 }
 
+.ad-slot-box {
+    width: 100%;
+    min-height: 200px;
+    background: #0d1021;
+    border: 3px dashed #323b6b;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 8px;
+}
+
 .ad-countdown-num {
     font-family: 'Press Start 2P', 'DungGeunMo', monospace;
-    font-size: 64px;
+    font-size: 48px;
     color: var(--neon-yellow);
     text-shadow: 5px 5px 0 var(--neon-pink);
-    margin: 8px 0;
+    margin: 4px 0;
 }
 
 .ad-progress-bar {
