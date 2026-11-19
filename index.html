@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/DungGeunMo.woff" as="font" type="font/woff" crossorigin />
-    <link rel="stylesheet" href="style.css?v=20261119f" />
+    <link rel="stylesheet" href="style.css?v=20261119g" />
 </head>
 <body>
     <!-- CRT 스캔라인 & 비네팅 오버레이 -->
@@ -160,7 +160,15 @@
                         <strong>🔊 소리 크기 (음량)</strong>
                         <span id="volume-val" class="setting-val">100%</span>
                     </div>
-                    <input id="volume-slider" class="arcade-slider" type="range" min="0" max="150" step="5" value="100" />
+                    <div class="slider-control" style="--default-pct: 0.6667;">
+                        <span class="slider-default-tick" aria-hidden="true"></span>
+                        <input id="volume-slider" class="arcade-slider" type="range" min="0" max="150" step="5" value="100" />
+                        <div class="slider-scale-labels" aria-hidden="true">
+                            <span>0%</span>
+                            <span class="default-mark">▲ 100%(기본)</span>
+                            <span>150%</span>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="setting-item">
@@ -168,7 +176,15 @@
                         <strong>🎮 버튼 &amp; 카드 크기</strong>
                         <span id="scale-val" class="setting-val">100%</span>
                     </div>
-                    <input id="scale-slider" class="arcade-slider" type="range" min="70" max="135" step="5" value="100" />
+                    <div class="slider-control" style="--default-pct: 0.4615;">
+                        <span class="slider-default-tick" aria-hidden="true"></span>
+                        <input id="scale-slider" class="arcade-slider" type="range" min="70" max="135" step="5" value="100" />
+                        <div class="slider-scale-labels" aria-hidden="true">
+                            <span>70%</span>
+                            <span class="default-mark">▲ 100%(기본)</span>
+                            <span>135%</span>
+                        </div>
+                    </div>
                 </div>
 
                 <button id="settings-resume-btn" class="gameover-btn primary settings-confirm-btn" type="button">확인 (게임 계속)</button>
@@ -260,6 +276,6 @@
         </div>
     </div>
 
-    <script src="game.js?v=20261119f"></script>
+    <script src="game.js?v=20261119g"></script>
 </body>
 </html>
