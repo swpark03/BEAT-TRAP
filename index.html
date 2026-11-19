@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/DungGeunMo.woff" as="font" type="font/woff" crossorigin />
-    <link rel="stylesheet" href="style.css?v=20261119i" />
+    <link rel="stylesheet" href="style.css?v=20261119j" />
 </head>
 <body>
     <!-- CRT 스캔라인 & 비네팅 오버레이 -->
@@ -261,6 +261,7 @@
                     <button id="retry-btn" class="gameover-btn primary" type="button">다시하기</button>
                     <button id="share-btn" class="gameover-btn" type="button">SNS 공유</button>
                 </div>
+                <button id="gameover-home-btn" class="gameover-btn" type="button">🏠 메인으로</button>
             </div>
             <div id="share-toast" class="share-toast hidden">최고기록 사진이 저장 &amp; 기록이 복사되었습니다! 인스타에 올려보세요.</div>
         </div>
@@ -312,9 +313,24 @@
             </div>
 
             <div id="shop-items-grid" class="shop-items-grid"></div>
+
+            <div id="shop-confirm-overlay" class="shop-confirm-overlay hidden" role="dialog" aria-modal="true">
+                <div class="shop-confirm-box">
+                    <div id="shop-confirm-icon" class="shop-confirm-icon">🌆</div>
+                    <p id="shop-confirm-msg" class="shop-confirm-msg"></p>
+                    <p id="shop-confirm-sub" class="shop-confirm-sub"></p>
+                    <div id="shop-confirm-ask-btns" class="shop-confirm-btns">
+                        <button id="shop-confirm-yes-btn" class="shop-confirm-btn yes" type="button">예</button>
+                        <button id="shop-confirm-no-btn" class="shop-confirm-btn no" type="button">아니오</button>
+                    </div>
+                    <div id="shop-confirm-done-btns" class="shop-confirm-btns hidden">
+                        <button id="shop-confirm-back-btn" class="shop-confirm-btn back" type="button">이전으로</button>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
-    <script src="game.js?v=20261119i"></script>
+    <script src="game.js?v=20261119j"></script>
 </body>
 </html>

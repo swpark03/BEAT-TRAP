@@ -1145,8 +1145,10 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 24px;
-    padding: 40px 36px;
+    gap: 18px;
+    padding: 34px 32px;
+    max-height: 92dvh;
+    overflow-y: auto;
 }
 
 .gameover-title {
@@ -1747,6 +1749,7 @@ body {
 /* 🛒 아케이드 스킨 상점 모달 */
 .shop-card {
     max-width: 760px;
+    position: relative;
 }
 
 .shop-account-box {
@@ -2006,6 +2009,86 @@ body {
 .shop-action-btn:disabled {
     opacity: 0.48;
     cursor: not-allowed;
+}
+
+.shop-confirm-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(6, 8, 20, 0.9);
+    backdrop-filter: blur(4px);
+    border-radius: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 20;
+}
+
+.shop-confirm-box {
+    width: 100%;
+    max-width: 420px;
+    background: #181e3a;
+    border: 4px solid var(--neon-yellow);
+    border-radius: 18px;
+    padding: 26px 22px;
+    text-align: center;
+    box-shadow: 0 0 32px rgba(254, 228, 64, 0.32), 0 8px 0 #060812;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.shop-confirm-icon {
+    font-size: 40px;
+    line-height: 1;
+}
+
+.shop-confirm-msg {
+    font-size: 21px;
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.4;
+}
+
+.shop-confirm-sub {
+    font-size: 14.5px;
+    color: var(--neon-cyan);
+    line-height: 1.45;
+}
+
+.shop-confirm-btns {
+    width: 100%;
+    display: flex;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.shop-confirm-btn {
+    flex: 1;
+    font-family: 'DungGeunMo', monospace;
+    font-size: 18px;
+    font-weight: 900;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 3px solid #ffffff;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #090b16;
+}
+
+.shop-confirm-btn.yes {
+    background: var(--neon-green);
+    color: #062113;
+}
+
+.shop-confirm-btn.no {
+    background: #334155;
+    color: #ffffff;
+}
+
+.shop-confirm-btn.back {
+    background: var(--neon-cyan);
+    color: #090a14;
 }
 
 /* 🎨 배경 스킨 테마 2종 (아케이드 업그레이드 디자인) */
