@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/DungGeunMo.woff" as="font" type="font/woff" crossorigin />
-    <link rel="stylesheet" href="style.css?v=20261119f" />
+    <link rel="stylesheet" href="style.css?v=20261119i" />
 </head>
 <body>
     <!-- CRT 스캔라인 & 비네팅 오버레이 -->
@@ -26,6 +26,7 @@
                 <span class="insert-coin blink">INSERT COIN</span>
                 <div class="top-bar-actions">
                     <button id="title-ranking-btn" class="top-bar-btn gold" type="button">🏆 랭킹</button>
+                    <button id="title-shop-btn" class="top-bar-btn shop" type="button">🛒 상점 <span id="title-coin-count" class="top-coin-pill">🪙0</span></button>
                     <button id="title-settings-btn" class="top-bar-btn" type="button">⚙ 설정</button>
                 </div>
             </div>
@@ -99,6 +100,7 @@
 
         <section class="stage">
             <div class="stage-grid-bg" aria-hidden="true"></div>
+            <div id="stage-coin-pill" class="stage-coin-pill" aria-label="이번 판 획득 코인">🪙 <span id="run-coins">0</span></div>
             <div id="countdown" class="countdown hidden">3</div>
             <div id="float-layer" class="float-layer"></div>
             <div id="judge-text" class="judge-text">READY</div>
@@ -160,7 +162,15 @@
                         <strong>🔊 소리 크기 (음량)</strong>
                         <span id="volume-val" class="setting-val">100%</span>
                     </div>
-                    <input id="volume-slider" class="arcade-slider" type="range" min="0" max="150" step="5" value="100" />
+                    <div class="slider-control" style="--default-pct: 0.6667;">
+                        <span class="slider-default-tick" aria-hidden="true"></span>
+                        <input id="volume-slider" class="arcade-slider" type="range" min="0" max="150" step="5" value="100" />
+                        <div class="slider-scale-labels" aria-hidden="true">
+                            <span>0%</span>
+                            <span class="default-mark">▲ 100%(기본)</span>
+                            <span>150%</span>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="setting-item">
@@ -168,7 +178,15 @@
                         <strong>🎮 버튼 &amp; 카드 크기</strong>
                         <span id="scale-val" class="setting-val">100%</span>
                     </div>
-                    <input id="scale-slider" class="arcade-slider" type="range" min="70" max="135" step="5" value="100" />
+                    <div class="slider-control" style="--default-pct: 0.4615;">
+                        <span class="slider-default-tick" aria-hidden="true"></span>
+                        <input id="scale-slider" class="arcade-slider" type="range" min="70" max="135" step="5" value="100" />
+                        <div class="slider-scale-labels" aria-hidden="true">
+                            <span>70%</span>
+                            <span class="default-mark">▲ 100%(기본)</span>
+                            <span>135%</span>
+                        </div>
+                    </div>
                 </div>
 
                 <button id="settings-resume-btn" class="gameover-btn primary settings-confirm-btn" type="button">확인 (게임 계속)</button>
@@ -197,8 +215,8 @@
                     <p><b>4번 성공마다</b> 화살표가 1개씩 늘어납니다 (4개 → <b>최대 6개</b>).<br /><b>1막</b> 좌우 2방향(4→6개) 돌파 후 <b>2막</b> 상하좌우 4방향(4→6개 순환)에 돌입하며, 속도가 <b>최대 260 BPM</b>까지 계속 빨라집니다!</p>
                 </div>
                 <div class="rule-item">
-                    <strong>4. 콤보 랭크 &amp; 타당 점수 (C → B → A → S)</strong>
-                    <p>연속 콤보에 따라 실시간 랭크와 1타당 점수가 올라갑니다: <b>C</b>(0~9C: +1점) → <b>B</b>(10~29C: +2점) → <b>A</b>(30~59C: +3점) → <b>S</b>(60C~: +4점). 목숨은 3개이며, 광고 부활 시 기존 콤보·랭크가 유지됩니다!</p>
+                    <strong>4. 콤보 랭크 · 코인 &amp; 스킨 상점</strong>
+                    <p>연속 콤보에 따라 점수가 오릅니다: <b>C</b>(0~9C: +1) → <b>B</b>(10~29C: +2) → <b>A</b>(30~59C: +3) → <b>S</b>(60C~: +4).<br /><b>🪙 코인 카드·💀 해골·? 카드</b> 성공 시 코인을 얻고(<b>RANK S는 2배!</b>), 상점에서 배경·키보드·사운드 스킨을 구매할 수 있습니다!</p>
                 </div>
                 <div class="modal-foot">
                     <a href="guide.html" class="detail-link">상세 공략 페이지 열기 →</a>
@@ -238,7 +256,7 @@
                 <button id="rank-submit-btn" class="rank-btn" type="button">🏆 랭킹 등록</button>
             </div>
             <div class="gameover-actions">
-                <button id="revive-ad-btn" class="gameover-btn ad-revive" type="button">📺 광고보고 코인 넣기 (♥+1 · 1회)</button>
+                <button id="revive-ad-btn" class="gameover-btn ad-revive" type="button">📺 광고보고 이어하기 (♥+1 · 1회)</button>
                 <div class="gameover-sub-row">
                     <button id="retry-btn" class="gameover-btn primary" type="button">다시하기</button>
                     <button id="share-btn" class="gameover-btn" type="button">SNS 공유</button>
@@ -260,6 +278,43 @@
         </div>
     </div>
 
-    <script src="game.js?v=20261119f"></script>
+    <!-- 🛒 아케이드 스킨 상점 모달 -->
+    <div id="shop-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+        <div class="modal-card shop-card">
+            <div class="modal-head">
+                <h2>🛒 ARCADE SHOP</h2>
+                <button id="shop-close-btn" class="close-btn" type="button">✕</button>
+            </div>
+
+            <div class="shop-account-box">
+                <div class="shop-balance-row">
+                    <span class="shop-balance-label">보유 코인</span>
+                    <span class="shop-balance-val">🪙 <strong id="shop-coin-balance">0</strong></span>
+                </div>
+                <div class="shop-sync-row">
+                    <div class="shop-my-code">
+                        <span class="sync-label">내 계정 코드:</span>
+                        <code id="shop-sync-code" class="sync-code-pill">로딩중</code>
+                        <button id="shop-copy-code-btn" class="sync-mini-btn" type="button">복사</button>
+                    </div>
+                    <div class="shop-import-row">
+                        <input id="shop-sync-input" class="sync-input" type="text" maxlength="12" placeholder="계정 코드 (BT-XXXXXX)" autocomplete="off" />
+                        <button id="shop-load-code-btn" class="sync-mini-btn accent" type="button">불러오기</button>
+                    </div>
+                </div>
+                <p id="shop-sync-msg" class="shop-sync-msg">💀 해골 · ? 카드 · 🪙 코인키 성공 시 코인 지급 (S랭크 2배!)</p>
+            </div>
+
+            <div class="shop-tabs" role="tablist">
+                <button class="shop-tab active" data-tab="bg" type="button">🎨 배경</button>
+                <button class="shop-tab" data-tab="key" type="button">⌨️ 키보드</button>
+                <button class="shop-tab" data-tab="snd" type="button">🎵 사운드</button>
+            </div>
+
+            <div id="shop-items-grid" class="shop-items-grid"></div>
+        </div>
+    </div>
+
+    <script src="game.js?v=20261119i"></script>
 </body>
 </html>

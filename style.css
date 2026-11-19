@@ -127,6 +127,30 @@ body {
     color: #090a14;
 }
 
+.top-bar-btn.shop {
+    color: #ffffff;
+    border-color: var(--neon-pink);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.top-bar-btn.shop:hover {
+    background: var(--neon-pink);
+    color: #ffffff;
+}
+
+.top-coin-pill {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(254, 228, 64, 0.18);
+    border: 1.5px solid var(--neon-yellow);
+    color: var(--neon-yellow);
+    font-size: 0.78em;
+    font-weight: 900;
+}
+
 .top-bar-btn:hover {
     background: var(--neon-cyan);
     color: #090a14;
@@ -289,10 +313,11 @@ body {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
+    column-gap: 24px;
     background: #121528;
     border: 4px solid #2e355b;
     border-radius: 18px;
-    padding: 16px 24px;
+    padding: 20px 26px;
     box-shadow: 0 6px 0 #070810;
 }
 
@@ -331,13 +356,14 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 4px;
+    gap: 6px;
+    padding: 2px 0;
 }
 
 .hud-center {
     display: flex;
     align-items: center;
-    gap: 28px;
+    gap: 32px;
 }
 
 .score-label {
@@ -586,6 +612,12 @@ body {
     text-shadow: 4px 4px 0 var(--neon-pink);
 }
 
+.float-pop.coin {
+    font-size: clamp(18px, 2vw, 24px);
+    color: var(--neon-yellow);
+    text-shadow: 3px 3px 0 #713f12, 0 0 12px rgba(254, 228, 64, 0.75);
+}
+
 @keyframes floatUp {
     0% { opacity: 1; transform: translateY(8px) scale(0.9); }
     40% { transform: translateY(-8px) scale(1.1); }
@@ -635,6 +667,46 @@ body {
     align-items: center;
     justify-content: center;
     box-shadow: 0 5px 0 #000000;
+}
+
+.arrow-card.has-coin {
+    border-color: var(--neon-yellow);
+    box-shadow:
+        0 10px 0 #0b0e1d,
+        0 0 20px rgba(254, 228, 64, 0.45),
+        inset 0 0 16px rgba(254, 228, 64, 0.22);
+}
+
+.arrow-card .coin-badge {
+    position: absolute;
+    top: -12px;
+    left: -12px;
+    width: calc(32px * var(--btn-scale));
+    height: calc(32px * var(--btn-scale));
+    font-size: calc(17px * var(--btn-scale));
+    background: linear-gradient(135deg, #fde047, #f59e0b);
+    border: 2.5px solid #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 0 #000000;
+    z-index: 2;
+}
+
+.stage-coin-pill {
+    position: absolute;
+    top: 18px;
+    right: 22px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 2.5px solid var(--neon-yellow);
+    background: rgba(15, 23, 42, 0.88);
+    color: var(--neon-yellow);
+    font-family: 'Press Start 2P', 'DungGeunMo', monospace;
+    font-size: 14px;
+    box-shadow: 0 4px 0 #000000, 0 0 14px rgba(254, 228, 64, 0.35);
+    z-index: 4;
 }
 
 .arrow-card.beat-active {
@@ -989,11 +1061,53 @@ body {
     color: var(--neon-yellow);
 }
 
+.slider-control {
+    position: relative;
+    padding-top: 8px;
+}
+
+.slider-default-tick {
+    position: absolute;
+    top: 4px;
+    left: calc(9px + (100% - 18px) * var(--default-pct, 0.5));
+    transform: translateX(-50%);
+    width: 3px;
+    height: 22px;
+    background: var(--neon-yellow);
+    border-radius: 2px;
+    box-shadow: 0 0 8px rgba(254, 228, 64, 0.75);
+    pointer-events: none;
+    z-index: 1;
+}
+
 .arcade-slider {
+    position: relative;
+    z-index: 2;
     width: 100%;
     height: 14px;
     accent-color: var(--neon-pink);
     cursor: pointer;
+    display: block;
+}
+
+.slider-scale-labels {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    font-family: 'DungGeunMo', monospace;
+    font-size: 14px;
+    color: #94a3b8;
+}
+
+.slider-scale-labels .default-mark {
+    position: absolute;
+    left: calc(9px + (100% - 18px) * var(--default-pct, 0.5));
+    transform: translateX(-50%);
+    color: var(--neon-yellow);
+    font-weight: 700;
+    white-space: nowrap;
 }
 
 .settings-confirm-btn {
@@ -1056,6 +1170,13 @@ body {
 
 .final-stats strong {
     color: var(--neon-yellow);
+}
+
+.final-rank-loading {
+    display: inline-block;
+    margin-top: 4px;
+    font-size: 17px;
+    color: #94a3b8;
 }
 
 .gameover-actions {
@@ -1192,7 +1313,34 @@ body {
     gap: 8px;
     max-height: 360px;
     overflow-y: auto;
-    padding-right: 4px;
+    padding-right: 8px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--neon-cyan) #0d1021;
+}
+
+.ranking-list::-webkit-scrollbar,
+.modal-card::-webkit-scrollbar {
+    width: 10px;
+}
+
+.ranking-list::-webkit-scrollbar-track,
+.modal-card::-webkit-scrollbar-track {
+    background: #0d1021;
+    border: 2px solid #2e355b;
+    border-radius: 6px;
+}
+
+.ranking-list::-webkit-scrollbar-thumb,
+.modal-card::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--neon-cyan) 0%, #00b4d8 100%);
+    border: 2px solid #0d1021;
+    border-radius: 6px;
+    box-shadow: 0 0 6px rgba(0, 245, 212, 0.45);
+}
+
+.ranking-list::-webkit-scrollbar-thumb:hover,
+.modal-card::-webkit-scrollbar-thumb:hover {
+    background: var(--neon-yellow);
 }
 
 .ranking-row {
@@ -1244,6 +1392,65 @@ body {
     line-height: 1.6;
 }
 
+/* 태블릿 / 중간 폭 화면 대응 (769px ~ 980px 버튼 넘침 및 HUD 간격 보정) */
+@media (max-width: 980px) {
+    .title-screen {
+        padding: 18px;
+    }
+    .arcade-cabinet-frame {
+        width: 100%;
+        max-width: 100%;
+        padding: 28px 22px 36px;
+        gap: 32px;
+    }
+    .arcade-top-bar {
+        font-size: 13px;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+    .top-bar-btn {
+        font-size: 13px;
+        padding: 6px 10px;
+    }
+    .title-box {
+        width: 100%;
+    }
+    .cute-skull-badge {
+        width: 70px;
+        height: 70px;
+        top: -20px;
+        left: -54px;
+    }
+    .menu-row {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+    }
+    .menu-btn {
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+        padding: calc(15px * var(--btn-scale)) 8px;
+        font-size: clamp(14px, calc(1.9vw * var(--btn-scale)), 21px);
+    }
+    .game-screen {
+        padding: 16px 18px;
+        gap: 18px;
+    }
+    .game-header {
+        padding: 16px 18px;
+        column-gap: 16px;
+    }
+    .hud-center {
+        gap: 20px;
+    }
+    .text-btn {
+        padding: 9px 12px;
+        font-size: 14px;
+    }
+}
+
 /* 모바일 화면 대응 */
 @media (max-width: 768px) {
     .title-screen {
@@ -1251,8 +1458,10 @@ body {
         height: 100dvh;
     }
     .arcade-cabinet-frame {
-        padding: 20px 14px 26px;
-        gap: 26px;
+        width: 100%;
+        max-width: 100%;
+        padding: 18px 12px 24px;
+        gap: 24px;
         border-width: 4px;
         border-radius: 20px;
     }
@@ -1276,13 +1485,22 @@ body {
     }
     .title-logo-wrap {
         width: 100%;
-        padding-top: 26px;
+        flex-direction: column;
+        gap: 10px;
+        padding-top: 6px;
     }
     .cute-skull-badge {
-        width: 46px;
-        height: 46px;
-        left: 4px;
-        top: -10px;
+        position: static;
+        width: 50px;
+        height: 50px;
+        top: auto;
+        left: auto;
+        margin-bottom: 4px;
+        animation: skullBobMobile 0.85s ease-in-out infinite alternate;
+    }
+    @keyframes skullBobMobile {
+        0% { transform: rotate(-10deg) translateY(0px) scale(1); }
+        100% { transform: rotate(-3deg) translateY(-6px) scale(1.04); }
     }
     .sub-badge {
         font-size: 10px;
@@ -1307,6 +1525,7 @@ body {
     .menu-btn {
         width: 100%;
         min-width: 0;
+        max-width: none;
         padding: calc(13px * var(--btn-scale)) 6px;
         font-size: clamp(12.5px, 3.6vw, 15px);
         border-width: 3px;
@@ -1330,7 +1549,8 @@ body {
         gap: 12px;
     }
     .game-header {
-        padding: 10px 12px;
+        padding: 12px 14px;
+        column-gap: 10px;
         border-width: 3px;
         border-radius: 14px;
     }
@@ -1339,6 +1559,9 @@ body {
     }
     .hud-center {
         gap: 10px;
+    }
+    .score-display {
+        gap: 5px;
     }
     .score-display.sub-stat {
         display: none;
@@ -1391,6 +1614,22 @@ body {
         right: -9px;
         border-width: 2px;
         border-radius: 8px;
+    }
+    .arrow-card .coin-badge {
+        width: calc(22px * var(--btn-scale));
+        height: calc(22px * var(--btn-scale));
+        font-size: calc(12px * var(--btn-scale));
+        top: -8px;
+        left: -8px;
+        border-width: 2px;
+        box-shadow: 0 3px 0 #000000;
+    }
+    .stage-coin-pill {
+        top: 10px;
+        right: 12px;
+        padding: 4px 10px;
+        font-size: 11px;
+        border-width: 2px;
     }
     .stage-rank-badge {
         bottom: 12px;
@@ -1502,5 +1741,439 @@ body {
     }
     .detail-link {
         font-size: 15px;
+    }
+}
+
+/* 🛒 아케이드 스킨 상점 모달 */
+.shop-card {
+    max-width: 760px;
+}
+
+.shop-account-box {
+    background: #0d1021;
+    border: 3px solid var(--neon-yellow);
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.shop-balance-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.shop-balance-label {
+    font-size: 18px;
+    color: #cbd5e1;
+}
+
+.shop-balance-val {
+    font-family: 'Press Start 2P', 'DungGeunMo', monospace;
+    font-size: 22px;
+    color: var(--neon-yellow);
+    text-shadow: 0 0 10px rgba(254, 228, 64, 0.55);
+}
+
+.shop-sync-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-top: 8px;
+    border-top: 2px dashed rgba(254, 228, 64, 0.25);
+}
+
+.shop-my-code {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.sync-label {
+    font-size: 15px;
+    color: #94a3b8;
+}
+
+.sync-code-pill {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 13px;
+    padding: 5px 10px;
+    background: #1b2140;
+    border: 2px solid var(--neon-cyan);
+    border-radius: 8px;
+    color: var(--neon-cyan);
+}
+
+.shop-import-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.sync-input {
+    width: 175px;
+    padding: 6px 10px;
+    font-family: 'DungGeunMo', monospace;
+    font-size: 15px;
+    color: #ffffff;
+    background: #161b33;
+    border: 2px solid #485696;
+    border-radius: 8px;
+    outline: none;
+    text-transform: uppercase;
+}
+
+.sync-input:focus {
+    border-color: var(--neon-yellow);
+}
+
+.sync-mini-btn {
+    font-family: 'DungGeunMo', monospace;
+    font-size: 14px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 2px solid var(--neon-cyan);
+    background: #1e2342;
+    color: var(--neon-cyan);
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.sync-mini-btn.accent {
+    border-color: var(--neon-yellow);
+    color: var(--neon-yellow);
+}
+
+.sync-mini-btn:hover {
+    filter: brightness(1.18);
+}
+
+.shop-sync-msg {
+    font-size: 14px;
+    color: #94a3b8;
+    line-height: 1.45;
+}
+
+.shop-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.shop-tab {
+    font-family: 'DungGeunMo', monospace;
+    font-size: 18px;
+    padding: 11px 8px;
+    border-radius: 12px;
+    border: 3px solid #323b6b;
+    background: #1a203c;
+    color: #cbd5e1;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #090b16;
+}
+
+.shop-tab.active {
+    border-color: var(--neon-cyan);
+    background: rgba(0, 245, 212, 0.16);
+    color: var(--neon-cyan);
+    font-weight: 900;
+}
+
+.shop-items-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 310px;
+    overflow-y: auto;
+    padding-right: 6px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--neon-cyan) #0d1021;
+}
+
+.shop-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 14px 16px;
+    background: #1b2140;
+    border: 3px solid #323b6b;
+    border-radius: 14px;
+}
+
+.shop-item.equipped {
+    border-color: var(--neon-green);
+    background: rgba(0, 245, 122, 0.1);
+}
+
+.shop-item-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.shop-swatch {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    border: 3px solid #ffffff;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    box-shadow: 0 4px 0 #090b16;
+}
+
+.shop-item-info {
+    min-width: 0;
+}
+
+.shop-item-name {
+    font-size: 19px;
+    font-weight: 900;
+    color: #ffffff;
+    margin-bottom: 4px;
+}
+
+.shop-item-desc {
+    font-size: 14.5px;
+    color: #cbd5e1;
+    line-height: 1.35;
+}
+
+.shop-item-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.shop-preview-btn,
+.shop-action-btn {
+    font-family: 'DungGeunMo', monospace;
+    font-size: 16px;
+    padding: 9px 14px;
+    border-radius: 10px;
+    border: 2.5px solid #ffffff;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: 0 4px 0 #090b16;
+}
+
+.shop-preview-btn {
+    background: #2b2342;
+    border-color: var(--neon-cyan);
+    color: var(--neon-cyan);
+}
+
+.shop-action-btn.buy {
+    background: var(--neon-yellow);
+    border-color: #ffffff;
+    color: #090a14;
+    font-weight: 900;
+}
+
+.shop-action-btn.equip {
+    background: var(--neon-cyan);
+    border-color: #ffffff;
+    color: #090a14;
+    font-weight: 900;
+}
+
+.shop-action-btn.equipped {
+    background: #14532d;
+    border-color: var(--neon-green);
+    color: var(--neon-green);
+    font-weight: 900;
+    box-shadow: 0 4px 0 #052e16, 0 0 12px rgba(0, 245, 122, 0.35);
+    cursor: pointer;
+}
+
+.shop-action-btn.equipped:disabled {
+    opacity: 1;
+    cursor: default;
+}
+
+.shop-action-btn:disabled {
+    opacity: 0.48;
+    cursor: not-allowed;
+}
+
+/* 🎨 배경 스킨 테마 2종 (아케이드 업그레이드 디자인) */
+body[data-bg-skin="bg_synth"] {
+    background: radial-gradient(circle at top, #3b0764 0%, #190934 55%, #090418 100%);
+}
+
+body[data-bg-skin="bg_synth"] .arcade-cabinet-frame {
+    background: linear-gradient(180deg, #2a0a4a 0%, #130726 100%);
+    border-color: #ff2a85;
+    box-shadow:
+        0 0 46px rgba(255, 42, 133, 0.36),
+        inset 0 0 38px rgba(251, 146, 60, 0.2),
+        0 14px 0 #070210;
+}
+
+body[data-bg-skin="bg_synth"] .stage {
+    background: linear-gradient(180deg, #1b0636 0%, #3a0b5c 62%, #581c45 100%);
+    border-color: #ff2a85;
+    box-shadow:
+        0 0 40px rgba(255, 42, 133, 0.34),
+        inset 0 0 48px rgba(0, 0, 0, 0.65),
+        0 12px 0 #070210;
+}
+
+body[data-bg-skin="bg_synth"] .stage-grid-bg {
+    background-image:
+        linear-gradient(rgba(255, 42, 133, 0.16) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(251, 146, 60, 0.14) 1px, transparent 1px);
+}
+
+body[data-bg-skin="bg_gold"] {
+    background: radial-gradient(circle at top, #292007 0%, #110d04 60%, #050402 100%);
+}
+
+body[data-bg-skin="bg_gold"] .arcade-cabinet-frame {
+    background: linear-gradient(180deg, #1c1608 0%, #0d0a04 100%);
+    border-color: #fde047;
+    box-shadow:
+        0 0 48px rgba(250, 204, 21, 0.35),
+        inset 0 0 36px rgba(16, 185, 129, 0.18),
+        0 14px 0 #050402;
+}
+
+body[data-bg-skin="bg_gold"] .stage {
+    background: linear-gradient(180deg, #0d0b05 0%, #1d1708 62%, #0a1f1a 100%);
+    border-color: #fde047;
+    box-shadow:
+        0 0 42px rgba(250, 204, 21, 0.32),
+        inset 0 0 48px rgba(0, 0, 0, 0.72),
+        0 12px 0 #050402;
+}
+
+body[data-bg-skin="bg_gold"] .stage-grid-bg {
+    background-image:
+        linear-gradient(rgba(253, 224, 71, 0.14) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(16, 185, 129, 0.13) 1px, transparent 1px);
+}
+
+/* ⌨️ 키보드 & 화살표 카드 스킨 2종 (아케이드 업그레이드 디자인) */
+body[data-key-skin="key_crystal"] .arrow-card {
+    background: linear-gradient(145deg, rgba(49, 46, 129, 0.9), rgba(14, 116, 144, 0.85));
+    border-color: #38bdf8;
+    box-shadow:
+        0 10px 0 #082f49,
+        0 0 18px rgba(56, 189, 248, 0.35),
+        inset 0 3px 0 rgba(255, 255, 255, 0.45);
+}
+
+body[data-key-skin="key_crystal"] .dpad-btn {
+    background: linear-gradient(145deg, #164e63, #312e81);
+    border-color: #38bdf8;
+    color: #e0f2fe;
+    box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.35);
+}
+
+body[data-key-skin="key_crystal"] .dpad-center {
+    background: #1e3a5f;
+}
+
+body[data-key-skin="key_mecha"] .arrow-card {
+    background: linear-gradient(180deg, #27272a 0%, #18181b 100%);
+    border-color: #f97316;
+    color: #fef08a;
+    box-shadow:
+        0 10px 0 #09090b,
+        0 0 18px rgba(249, 115, 22, 0.35),
+        inset 0 0 0 3px rgba(254, 240, 138, 0.2);
+}
+
+body[data-key-skin="key_mecha"] .dpad-btn {
+    background: linear-gradient(180deg, #27272a 0%, #18181b 100%);
+    border-color: #f97316;
+    color: #fde047;
+}
+
+body[data-key-skin="key_mecha"] .dpad-center {
+    background: #18181b;
+}
+
+body[data-key-skin="key_mecha"] .dpad-center::after {
+    border-color: #f97316;
+    background: #09090b;
+}
+
+/* 390px 이하 좁은 모바일 상단 바 / 배지 / 상점 모달 최적화 */
+@media (max-width: 540px) {
+    .arcade-cabinet-frame {
+        padding: 16px 12px 22px;
+        gap: 20px;
+    }
+    .arcade-top-bar {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding-bottom: 12px;
+    }
+    .top-bar-actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 5px;
+    }
+    .top-bar-btn {
+        min-width: 0;
+        width: 100%;
+        font-size: 11px;
+        padding: 6px 3px;
+        gap: 3px;
+        justify-content: center;
+        text-align: center;
+        overflow: hidden;
+    }
+    .top-coin-pill {
+        padding: 1px 4px;
+        font-size: 9.5px;
+    }
+    .sub-badge {
+        font-size: 9px;
+        letter-spacing: 0.04em;
+        padding: 5px 8px;
+        max-width: 100%;
+    }
+    .shop-sync-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .shop-import-row {
+        width: 100%;
+    }
+    .sync-input {
+        flex: 1;
+        min-width: 0;
+        width: auto;
+    }
+    .shop-tabs {
+        gap: 6px;
+    }
+    .shop-tab {
+        font-size: 14px;
+        padding: 9px 4px;
+    }
+    .shop-item {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 12px;
+    }
+    .shop-item-actions {
+        justify-content: flex-end;
     }
 }
