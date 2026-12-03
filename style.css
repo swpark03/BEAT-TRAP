@@ -2260,3 +2260,85 @@ body[data-key-skin="key_mecha"] .dpad-center::after {
         justify-content: flex-end;
     }
 }
+
+/* 타이틀 화면 하단 게임 소개 · 푸터 섹션 */
+body:has(#title-screen:not(.hidden)) {
+    height: auto;
+    min-height: 100vh;
+    overflow-y: auto;
+}
+
+.title-screen {
+    height: auto;
+    min-height: 100vh;
+    flex-direction: column;
+    gap: 28px;
+    padding: 28px 20px 48px;
+}
+
+.arcade-info-section {
+    width: 100%;
+    max-width: 1120px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.info-card {
+    background: rgba(18, 21, 40, 0.92);
+    border: 3px solid #2e355b;
+    border-radius: 16px;
+    padding: 22px 24px;
+    line-height: 1.7;
+    color: #cbd5e1;
+}
+
+.info-card h2,
+.info-card h3 {
+    color: var(--neon-cyan);
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+.info-card p,
+.info-card li {
+    font-size: 15.5px;
+}
+
+.info-card ul {
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.site-footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0;
+    font-size: 15px;
+    color: #64748b;
+}
+
+.site-footer a {
+    color: var(--neon-yellow);
+    text-decoration: none;
+}
+
+.site-footer a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+}
